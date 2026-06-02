@@ -10,6 +10,8 @@ from core.views import (
     CustomTokenObtainPairView,
     CustomTokenRefreshView,
     CustomTokenVerifyView,
+    FeedbackViewSet,
+    TeamViewSet,
     UserRegistrationView,
     UserViewSet,
 )
@@ -17,6 +19,8 @@ from core.views import (
 router = DefaultRouter()
 
 router.register(r'usuarios', UserViewSet, basename='usuarios')
+router.register(r'times', TeamViewSet, basename='times')
+router.register(r'feedbacks', FeedbackViewSet, basename='feedbacks')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
